@@ -1,4 +1,5 @@
 <!DOCTYPE html>
+<!-- VERSION 2026-12-17 v8: question « ID Prolific » en tête du formulaire (colonne prolific_id), lien de fin Prolific -->
 <!-- VERSION 2026-12-17 v7: Bravo remplacé par Demain ; fichiers nommés Mot_niveau.wav (sans "CO") -->
 <!-- VERSION 2026-12-09 v6: fenêtre de réponse dès le début du son (durée du son + 2500 ms), 1 seul changement de touches (avant la session 3), écrans « Partie x est terminée » -->
 <!-- VERSION 2026-12-04 v5: touches F/J, 4 mots x 9 niveaux (36 sons), calibration + 4 sessions (180 essais), VR12 (10-14) questions de contrôle -->
@@ -52,7 +53,7 @@
 const EXPERIMENT_ID = "ICVoEDS9wpgQ";
 
 // URL de fin d'étude Prolific (Prolific > étude > "Study completion" > "Redirect to URL")
-const PROLIFIC_COMPLETION_URL = "https://app.prolific.com/submissions/complete?cc=XXXXXXX";
+const PROLIFIC_COMPLETION_URL = "https://app.prolific.com/submissions/complete?cc=C1OFXGW1";
 
 // Dossier des fichiers audio, relatif à index.html.
 // "" = les .wav sont à la racine du dépôt, à côté de index.html.
@@ -254,6 +255,13 @@ timeline.push({
   html: `
     <div class="info-form">
       <div class="field">
+        <label class="q" for="prolific_id">Votre identifiant Prolific (Prolific ID)</label>
+        <input type="text" id="prolific_id" name="prolific_id" required autocomplete="off"
+               style="width: 100%; font-size: 1em; padding: 0.3em; font-family: monospace;"
+               value="${(prolific_pid || "").replace(/[^A-Za-z0-9]/g, "")}">
+        <div style="font-size: 0.85em; color: #555; margin-top: 0.3em;">Copiez-le depuis Prolific et collez-le ici.</div>
+      </div>
+      <div class="field">
         <label class="q" for="age">Âge (en années)</label>
         <input type="number" id="age" name="age" min="18" max="120" step="1" required>
       </div>
@@ -274,6 +282,7 @@ timeline.push({
   on_finish: (data) => {
     // Les réponses deviennent des colonnes sur chaque ligne du fichier final.
     jsPsych.data.addProperties({
+      prolific_id: (data.response.prolific_id || "").trim(),
       age: parseInt(data.response.age, 10),
       sex: data.response.sex,
       native_french: data.response.native_french
