@@ -286,18 +286,33 @@ timeline.push({
 //    Deux écrans identiques à la suite : le premier attend F, le second attend J.
 // =====================================================================
 const instructions_html = `
-  <div class="text-page">
-    <p>Vous entendrez des mots prononcés par différentes voix. À chaque fois, vous devrez déterminer si <b>la voix</b> semblait <i>plus</i> <b>humaine</b> ou <i>plus</i> <b>synthétique</b>.</p>
-    <p></p>
-    <p>Fiez-vous à votre première impression et essayez de répondre rapidement.</p>
-    <p>Utilisez les touches <b>F</b> et <b>J</b> de votre clavier pour répondre.</p>
-    <p>L'expérience devrait durer environ <b>10 minutes</b> et se composera de cinq parties (1-2 minutes chacune). Au milieu de l'expérience, l'ordre des touches changera, et ce changement sera indiqué</p>
-    <p></p>
-    <p><i>***Veuillez utiliser des écouteurs et vous installer dans un endroit calme***.</i></p>
-    <p>Essayez de rester concentré tout au long de l’expérience. On vous demandera peut-être quel mot vous avez entendu.</p>
-    <p><b>Appuyez sur F, puis sur J, pour continuer...</b></p>
-  </div>`;
+  <div class="text-page" style="max-width: 640px;">
+    <h2 style="text-align:center; margin: 0 0 0.9em 0;">Consignes</h2>
 
+    <div style="background:#f4f6f8; border-radius:12px; padding:1em 1.3em; margin-bottom:1.3em;">
+      <p style="margin:0 0 0.6em 0;">Vous entendrez des mots prononcés par différentes voix.
+        À chaque fois, indiquez si <b>la voix</b> vous semble <i>plutôt</i> <b>humaine</b>
+        ou <i>plutôt</i> <b>synthétique</b>.</p>
+      <p style="margin:0;">Répondez avec les touches
+        <span style="display:inline-block; border:2px solid #000; border-radius:6px; padding:0 8px; font-weight:bold;">F</span>
+        et
+        <span style="display:inline-block; border:2px solid #000; border-radius:6px; padding:0 8px; font-weight:bold;">J</span>.
+        Fiez-vous à votre première impression et répondez rapidement.</p>
+    </div>
+
+    <ul style="margin:0 0 1.3em 0; padding-left:1.2em;">
+      <li>Durée : environ <b>10 minutes</b>, en <b>cinq parties</b> de 1 à 2 minutes.</li>
+      <li>Au milieu de l'expérience, <b>les touches seront inversées</b>. Ce changement sera clairement indiqué.</li>
+      <li>Restez attentif : on vous demandera parfois quel mot vous venez d'entendre.</li>
+    </ul>
+
+    <p style="border-left:4px solid #b00020; padding:0.4em 0.9em; background:#fff3f3; border-radius:4px;">
+      🎧 Veuillez utiliser des <b>écouteurs</b> et vous installer dans un <b>endroit calme</b>.</p>
+
+    <p style="text-align:center; margin-top:1.6em; font-weight:bold;">
+      Appuyez sur F, puis sur J, pour continuer</p>
+  </div>`;
+  
 timeline.push({
   type: jsPsychHtmlKeyboardResponse,
   stimulus: instructions_html,
@@ -388,8 +403,18 @@ for (let session = 0; session < N_SESSIONS; session++) {
       type: jsPsychHtmlKeyboardResponse,
       stimulus: `
         <div class="text-page" style="text-align:center">
-          <p>${switching ? "***ATTENTION AU CHANGEMENT DES TOUCHES***" : "Préparez-vous pour la prochaine partie."}</p>
-          <p>${mappingText(session)}</p>
+          ${switching
+            ? `<div style="display:inline-block; margin: 0 0 1.4em 0; padding: 0.6em 1.4em;
+                           border: 3px solid #b00020; border-radius: 12px; background: #fff3f3;">
+                 <div style="font-size: 34px; font-weight: bold; color: #b00020; letter-spacing: 0.03em;">
+                   ATTENTION&nbsp;: CHANGEMENT DES TOUCHES
+                 </div>
+                 <div style="font-size: 18px; margin-top: 0.4em; color: #333;">
+                   Les touches F et J sont maintenant inversées.
+                 </div>
+               </div>`
+            : `<p>Préparez-vous pour la prochaine partie.</p>`}
+          <p style="font-size: ${switching ? "22px" : "inherit"};">${mappingText(session)}</p>
           <p>Appuyez sur F pour continuer l'expérience.</p>
         </div>`,
       choices: ["f"],
