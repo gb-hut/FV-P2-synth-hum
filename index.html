@@ -1,4 +1,5 @@
 <!DOCTYPE html>
+<!-- VERSION 2026-12-18 v9: durée 10-12 min ; encadré des touches F/J sur les écrans entre les parties -->
 <!-- VERSION 2026-12-17 v8: question « ID Prolific » en tête du formulaire (colonne prolific_id), lien de fin Prolific -->
 <!-- VERSION 2026-12-17 v7: Bravo remplacé par Demain ; fichiers nommés Mot_niveau.wav (sans "CO") -->
 <!-- VERSION 2026-12-09 v6: fenêtre de réponse dès le début du son (durée du son + 2500 ms), 1 seul changement de touches (avant la session 3), écrans « Partie x est terminée » -->
@@ -193,6 +194,21 @@ function mappingText(session) {
   return `<b>F = &nbsp;${f_label}&nbsp;</b> | <b>&nbsp;J = &nbsp;${j_label}&nbsp;</b>`;
 }
 
+// Encadré des touches (même style que les consignes) pour les écrans entre les parties.
+const KEYCAP = 'display:inline-block; border:2px solid #000; border-radius:6px; padding:0 8px; font-weight:bold;';
+function keyBoxHTML(session) {
+  const hk = human_key_for_session(session);
+  const lab = (k) => (k === hk ? "Humaine" : "Synthétique");
+  return `
+    <div style="background:#f4f6f8; border-radius:12px; padding:1em 1.3em; margin:0 auto 1.3em auto; max-width:420px; text-align:center;">
+      <p style="margin:0 0 0.6em 0;">Pour cette partie, répondez avec les touches :</p>
+      <p style="margin:0; font-size:1.15em;">
+        <span style="${KEYCAP}">F</span> = <b>${lab("f")}</b>
+        &nbsp;&nbsp;|&nbsp;&nbsp;
+        <span style="${KEYCAP}">J</span> = <b>${lab("j")}</b></p>
+    </div>`;
+}
+
 // Écran de réponse : touche F à gauche, touche J à droite, avec l'étiquette correspondante.
 function responseHTML(session) {
   const hk = human_key_for_session(session);
@@ -310,7 +326,7 @@ const instructions_html = `
     </div>
 
     <ul style="margin:0 0 1.3em 0; padding-left:1.2em;">
-      <li>Durée : environ <b>10 minutes</b>, en <b>cinq parties</b> de 1 à 2 minutes.</li>
+      <li>Durée : environ <b>10-12 minutes</b>, en <b>cinq parties</b> de 1 à 2 minutes.</li>
       <li>Au milieu de l'expérience, <b>les touches seront inversées</b>. Ce changement sera clairement indiqué.</li>
       <li>Restez attentif : on vous demandera parfois quel mot vous venez d'entendre.</li>
     </ul>
@@ -423,7 +439,7 @@ for (let session = 0; session < N_SESSIONS; session++) {
                  </div>
                </div>`
             : `<p>Préparez-vous pour la prochaine partie.</p>`}
-          <p style="font-size: ${switching ? "22px" : "inherit"};">${mappingText(session)}</p>
+          ${keyBoxHTML(session)}
           <p>Appuyez sur F pour continuer l'expérience.</p>
         </div>`,
       choices: ["f"],
